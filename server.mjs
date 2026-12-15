@@ -30,7 +30,7 @@ const server=createServer(async(req,res)=>{
   }
   const info=(await pool.query('SELECT current_database() AS db, current_user AS role, pg_database_size(current_database())::text AS bytes')).rows[0];
   if(info.db!=='app'||info.role!=='app')throw Error('E4_FIXTURE_DB_IDENTITY');
-  send(200,{ok:true,org,proof:row.proof,hits:Number(row.hits),boot,db:info.db,role:info.role,bytes:Number(info.bytes)});
+  send(200,{ok:true,revisionMarker:'ETAPA5_VERSION_B',org,proof:row.proof,hits:Number(row.hits),boot,db:info.db,role:info.role,bytes:Number(info.bytes)});
  }catch{send(503,{ok:false,code:'E4_FIXTURE_DB_UNAVAILABLE'})}
 });
 server.listen(3000,'0.0.0.0');
